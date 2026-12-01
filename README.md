@@ -16,7 +16,7 @@ A smart multi-signal **MCP search proxy**, **CLI (`omni-search`)**, and **Agent 
   - `401 / 402 / 403 / 432 / 433` (quota/auth) → `3600s` cooldown
   - `429` (rate limit) → `60s` cooldown
   - `5xx / timeout` → `30s` cooldown
-  - State persisted to `$TMPDIR/unified_search_pool_state.json` (`chmod 0600`) using 16-hex `SHA-256` `key_id()` digests — **raw API keys are never written to disk**.
+  - State persisted to `$TMPDIR/unified_search_pool_state.json` (`chmod 0600`) using 16-hex `SHA-256` `key_id()` digests - **raw API keys are never written to disk**.
 - **TTL Cache (300s) & Shared HTTP/2 Connection Pool:** Cuts duplicate API credit spend.
 - **OmniSearch Engine (`omni-search`):** 10-intent classifier, URL tracking-parameter sanitizer (`utm_*`, `fbclid`, `gclid`), sentence-boundary context trimming, and numeric conflict detection.
 
@@ -149,6 +149,22 @@ omni-search --status
 ### Installing the Agent Skill
 
 Copy `skills/omni-search/` into your agent's global skills directory (for example `~/.gemini/config/skills/omni-search` or `~/.claude/skills/omni-search`).
+
+---
+
+## Documentation
+
+Full Diataxis documentation lives in `docs/`:
+
+| Document | Quadrant | Description |
+| :--- | :--- | :--- |
+| [Getting Started Tutorial](docs/tutorial-getting-started.md) | Tutorial | Zero-to-working walkthrough: install, self-test, `.env` keys, live search, and MCP setup |
+| [Setup & Multi-Client Guide](docs/SETUP.md) | How-to | Cross-platform setup for Claude Desktop, Claude Code, Antigravity, Cursor, Codex, Zed, OpenCode, Hermes, Windows |
+| [How to Operate & Audit Secrets](docs/howto-operate-and-extend.md) | How-to | Key rotation, hot-reload, cooldown resets, routing overrides, pre-commit secret audits, and skill installation |
+| [API, CLI & Configuration Reference](docs/reference-api-and-cli.md) | Reference | Exact MCP tool schemas, CLI flags, Python API signatures, env precedence, and constants |
+| [Architecture & Design Decisions](docs/explanation-architecture.md) | Explanation | Weighted multi-signal router, anti-hijacking rules, HTTP 204 fast-jump, and SHA-256 state trade-offs |
+| [Hướng Dẫn Nhanh Tiếng Việt](docs/huong-dan-nhanh-vi.md) | Quick Guide (VI) | Cài đặt 3 bước, bảng tra cứu nhanh MCP/CLI/Router và checklist chống lộ API key |
+| [Security Policy](SECURITY.md) | Security | Key precedence, SHA-256 `key_id()` hashing, log scrubbing, and rotation checklist |
 
 ---
 

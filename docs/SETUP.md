@@ -207,3 +207,14 @@ python3 scripts/audit_secrets.py --check-git-history
 
 - **macOS / Linux:** `rm -f "${TMPDIR:-/tmp}/unified_search_pool_state.json"`
 - **Windows PowerShell:** `Remove-Item "$env:TEMP\unified_search_pool_state.json" -Force -ErrorAction SilentlyContinue`
+
+---
+
+## 7. Related Documentation
+
+- Tutorial: [Getting Started with unified-search-mcp](tutorial-getting-started.md)
+- How-to: [How to Configure Key Pools, Debug Routing, and Audit Secrets](howto-operate-and-extend.md)
+- Reference: [Reference: API, CLI, MCP Tools, and Configuration](reference-api-and-cli.md)
+- Explanation: [Architecture & Design Decisions](explanation-architecture.md)
+- Vietnamese Guide: [Hướng Dẫn Nhanh & Bảng Tra Cứu Tiếng Việt](huong-dan-nhanh-vi.md)
+- Security Policy: [SECURITY.md](../SECURITY.md)
