@@ -1,0 +1,51 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Install uv
+        uses: astral-sh/setup-uv@v5
+
+      - name: Set up Python 3.12
+        run: uv python install 3.12
+
+      - name: Install package and dev dependencies
+        run: |
+          uv venv --python 3.12
+          uv pip install --python .venv/bin/python -e ".[dev]"
+
+      - name: Run pytest suite
+        env:
+          UNIFIED_SEARCH_DISABLE_HOME_ENV: "1"
+        run: .venv/bin/pytest -v
+
+      - name: Run OmniSearch self-test
+        env:
+          UNIFIED_SEARCH_DISABLE_HOME_ENV: "1"
+        run: .venv/bin/omni-search --self-test --json
+
+  secret-scan:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout full history
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Run built-in secret and privacy audit
+        run: python3 scripts/audit_secrets.py --check-git-history
+
+      - name: Run Gitleaks
+        uses: gitleaks/gitleaks-action@v2
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}

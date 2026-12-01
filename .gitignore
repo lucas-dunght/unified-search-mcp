@@ -1,0 +1,30 @@
+# Secrets & environment files (NEVER commit real keys)
+.env
+.env.*
+!.env.example
+.mcp_env
+*.mcp_env
+*search_pool_state*.json
+
+# Python / Virtualenvs
+.venv/
+venv/
+ENV/
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.eggs/
+dist/
+build/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+
+# OS & Editors
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+*.swp
+*.swo

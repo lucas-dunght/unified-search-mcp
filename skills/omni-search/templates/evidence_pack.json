@@ -1,0 +1,22 @@
+{
+  "status": "PASS",
+  "query": "string",
+  "intent": "factual",
+  "intent_confidence": 95.0,
+  "profile": "balanced",
+  "mode": "auto",
+  "elapsed_ms": 1250.0,
+  "results_count": 5,
+  "evidence": [
+    {
+      "url": "https://example.com/article",
+      "title": "Example Article Title",
+      "snippet": "Excerpt trimmed to PTC context boundary...",
+      "provider": "TAVILY",
+      "corroborated": true,
+      "source_rank": 1
+    }
+  ],
+  "conflicts": [],
+  "raw_markdown": ""
+}

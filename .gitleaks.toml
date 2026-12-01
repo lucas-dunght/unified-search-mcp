@@ -1,0 +1,28 @@
+title = "unified-search-mcp gitleaks config"
+
+[extend]
+useDefault = true
+
+[[rules]]
+id = "tavily-api-key"
+description = "Tavily API Key"
+regex = '''tvly-[A-Za-z0-9_-]{16,}'''
+tags = ["api-key", "tavily"]
+
+[allowlist]
+description = "Allow documentation examples and synthetic test fixtures"
+paths = [
+  '''^\.env\.example$''',
+  '''^docs/SETUP\.md$''',
+  '''^scripts/audit_secrets\.py$''',
+  '''^tests/.*\.py$''',
+]
+regexes = [
+  '''your-key''',
+  '''FAKE-TEST''',
+  '''placeholder''',
+  '''00000000-0000-0000-0000-000000000000''',
+  '''tvly-key\d+-xxx''',
+  '''exa-key\d+-xxx''',
+  '''linkup-key\d+-xxx''',
+]
