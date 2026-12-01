@@ -28,3 +28,7 @@ Thumbs.db
 .idea/
 *.swp
 *.swo
+
+# Security scan reports & temp chunks
+vbsec-reports/
+.vbsec-tmp/
