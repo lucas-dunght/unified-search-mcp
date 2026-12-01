@@ -44,7 +44,7 @@ A smart multi-signal **MCP search proxy**, **CLI (`omni-search`)**, and **Agent 
 ### 1. Clone & Configure Keys (Never Committed)
 
 ```bash
-git clone https://github.com/<your-org>/unified-search-mcp.git
+git clone https://github.com/lucas-dunght/unified-search-mcp.git
 cd unified-search-mcp
 cp .env.example .env
 chmod 600 .env
